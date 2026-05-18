@@ -1,0 +1,46 @@
+﻿@model BeautyParlourApp.Models.Appointment
+
+<form id="bookForm">
+    <input type="hidden" asp-for="CustomerId" />
+    <input type="hidden" asp-for="ServiceId" />
+
+    <div class="modal-header">
+        <h5 class="modal-title text-primary">Book Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label asp-for="AppointmentDate" class="form-label">Select Date & Time</label>
+            <input asp-for="AppointmentDate" type="datetime-local"
+                   class="form-control"
+                   value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")" />
+            <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="StaffId" class="form-label">Select Staff</label>
+            @Html.DropDownListFor(model => model.StaffId,
+                     ViewBag.StaffList as List<SelectListItem>,
+                     "-- Select Staff --",
+                     new
+                     {
+                         @class = "form-control",
+                         required = "required",
+                         oninvalid = "this.setCustomValidity('Please select a staff member')",
+                         oninput = "this.setCustomValidity('')" // reset message on input
+                     })
+                    @*  new { @class = "form-control" })
+            <span asp-validation-for="StaffId" class="text-danger"></span> *@
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+    </div>
+</form>
+
+@* @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+} *@

@@ -1,0 +1,32 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model BeautyParlourApp.Models.Service
+
+<h4 class="mb-4 text-danger">Delete Service</h4>
+
+<form id="deleteServiceForm">
+    <input type="hidden" asp-for="ServiceId" />
+
+    <div class="mb-3">
+        <label class="form-label">Service Name</label>
+        <input class="form-control" asp-for="Name" readonly />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" asp-for="Description" readonly></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input class="form-control" asp-for="Price" readonly />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Duration (minutes)</label>
+        <input class="form-control" asp-for="DurationMinutes" readonly />
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <button type="button" class="btn btn-secondary" id="btnCloseDeleteService">Cancel</button>
+    </div>
+</form>

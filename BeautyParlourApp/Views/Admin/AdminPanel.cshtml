@@ -1,0 +1,208 @@
+﻿
+@model BeautyParlourApp.Views.Admin.AdminPanelModel
+
+
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Admin Sidebar (Wider) -->
+        <div class="col-md-3 ms-2">
+            <div class="bg-white border rounded shadow-sm p-4">
+                <h5 class="text-dark fw-bold mb-4">👤 Admin Panel</h5>
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-2">
+                   @*      <a href="#" class="nav-link menu-link text-primary fw-semibold" data-url="/Service/GetAllServicesList" style="cursor:pointer;">
+                            <i class="bi bi-gear-fill me-2 text-primary"></i> Manage Services
+                        </a> *@
+
+                        <a href="#" class="nav-link menu-link text-primary fw-semibold" data-url="/Service/GetAllServicesList" style="cursor:pointer;">
+                            <i class="fa-solid fa-scissors me-2 text-primary"></i> Manage Services
+                        </a>
+
+                    </li>
+                    <li class="nav-item mb-2">
+                        <a href="#" class="nav-link menu-link text-success fw-semibold" data-url="/Appointment/GetAllAppointmentsList" style="cursor:pointer;">
+                            <i class="bi bi-calendar-check-fill me-2 text-success"></i> Manage Appointments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link menu-link text-warning fw-semibold" data-url="/Admin/GetPendingStaff" style="cursor:pointer;">
+                            <i class="bi bi-person-check-fill me-2 text-warning"></i> Approve Staff
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <!-- Right Content Panel (Expanded) -->
+
+
+        <div class="col-md-8 ms-2">
+            <div id="adminContent" class="border rounded shadow-sm p-4 bg-light min-vh-50">
+                <p class="text-muted">Select an option from the left to begin.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+      
+@section Scripts {
+  
+
+    <script>
+    $(document).ready(function () {
+        // Menu link loading
+        $('.menu-link').click(function () {
+            var url = $(this).data('url');
+            $("#adminContent").load(url);
+        });
+
+        // Load add form (triggered from inside loaded grid partial)
+        $(document).on("click", "#btnAddService", function () {
+            $.get("/Service/AddService", function (html) {
+                $("#adminContent").html(html);
+            });
+        });
+
+        // Handle close button in Add Service form
+$(document).on("click", "#btnCloseAddService", function () {
+    $("#adminContent").load("/Service/GetAllServicesList");
+});
+
+        // Submit form via AJAX
+        $(document).on("submit", "#addServiceForm", function (e) {
+            e.preventDefault();
+            $.post("/Service/AddService", $(this).serialize(), function (response) {
+                if (response === "success") {
+                    alert("Service added!");
+                    $("#adminContent").load("/Service/GetAllServicesList");
+                } else {
+                    $("#adminContent").html(response); // show validation
+                }
+            });
+        });
+
+        
+            // Load Edit Form
+            $(document).on("click", ".btn-edit-service", function () {
+                const serviceId = $(this).data("id");
+                $.get("/Service/Edit/" + serviceId, function (html) {
+                    $("#adminContent").html(html);
+                });
+            });
+
+            // Submit Edit Form
+            $(document).on("submit", "#editServiceForm", function (e) {
+                e.preventDefault();
+                $.post("/Service/Edit", $(this).serialize(), function (response) {
+                    if (response === "success") {
+                        alert("Service updated successfully!");
+                        $("#adminContent").load("/Service/GetAllServicesList");
+                    } else {
+                        $("#adminContent").html(response);
+                    }
+                });
+            });
+
+            // Close Edit
+            $(document).on("click", "#btnCloseEditService", function () {
+                $("#adminContent").load("/Service/GetAllServicesList");
+            });
+
+            // Load delete form
+            $(document).on("click", ".btn-delete-service", function () {
+    let id = $(this).data("id");
+    $.get("/Service/DeleteService", { id: id }, function (html) {
+        $("#adminContent").html(html);
+    });
+});
+
+//submit delete form
+            $(document).on("submit", "#deleteServiceForm", function (e) {
+                e.preventDefault();
+
+                if (confirm("Are you sure you want to delete this service?")) {
+                    $.post("/Service/ConfirmDelete", $(this).serialize(), function (response) {
+                        if (response === "success") {
+                            alert("Service deleted successfully!");
+                            $("#adminContent").load("/Service/GetAllServicesList");
+                        } else {
+                            alert("Deletion failed.");
+                        }
+                    });
+                }
+            });
+
+
+// Cancel delete
+$(document).on("click", "#btnCloseDeleteService", function () {
+    $("#adminContent").load("/Service/GetAllServicesList");
+});
+
+            // Load Edit Appointment Form in Right Panel
+            $(document).on("click", ".btn-edit-appointment", function () {
+                const id = $(this).data("id");
+                $.get("/Staff/EditAppointment", { id: id }, function (html) {
+                    $("#adminContent").html(html);
+                });
+            });
+
+
+         
+
+            // Submit Edit Appointment Form
+            $(document).on("submit", "#editAppointmentForm", function (e) {
+                e.preventDefault();
+                $.post("/Staff/EditAppointment", $(this).serialize(), function (response) {
+                    if (response === "success") {
+                        alert("Appointment updated successfully!");
+                        $("#adminContent").load("/Appointment/GetAllAppointmentsList");
+                    } else {
+                        alert("Update failed.");
+                    }
+                });
+            });
+
+            // Close Edit Appointment Form
+            $(document).on("click", "#btnCloseEditAppointment", function () {
+                $("#adminContent").load("/Appointment/GetAllAppointmentsList");
+            });
+
+            // Approve Staff - load form
+            $(document).on("click", ".btn-approve-staff", function () {
+                const userId = $(this).data("id");
+                $.get("/Admin/ApproveStaffForm", { userId }, function (html) {
+                    $("#adminContent").html(html);
+                });
+            });
+
+            // Submit Approve Staff Form
+            $(document).on("submit", "#approveStaffForm", function (e) {
+                e.preventDefault();
+                $.post("/Admin/ApproveStaff", $(this).serialize(), function (response) {
+                    if (response === "success") {
+                        alert("Staff approved successfully!");
+                        $("#adminContent").load("/Admin/GetPendingStaff");
+                    } else {
+                        $("#adminContent").html(response);
+                    }
+                });
+            });
+
+            // Cancel Approve Staff
+            $(document).on("click", "#btnCloseApproveStaff", function () {
+                $("#adminContent").load("/Admin/GetPendingStaff");
+            });
+
+
+
+    });
+</script>
+
+}

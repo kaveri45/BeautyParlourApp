@@ -1,0 +1,79 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model List<BeautyParlourApp.Models.Service>
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<h4>Manage Services</h4>
+<a class="btn btn-primary mb-3" id="btnAddService" style="float: right;">
+    <i class="fa fa-plus"></i> Add Service
+</a>
+<div class="clearfix"></div>
+
+@* <!-- Container to load Add Form -->
+<div id="serviceFormContainer"></div>
+ *@
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Duration (min)</th>
+            <th style="width: 250px;">Action</th> <!-- In your table header -->
+
+           
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var service in Model)
+        {
+            <tr>
+                <td>@service.Name</td>
+                <td>@service.Description</td>
+                <td>₹@service.Price</td>
+                <td>@service.DurationMinutes</td>
+                <td>
+                    <button class="btn btn-sm btn-warning btn-edit-service" data-id="@service.ServiceId" style="width: 80px;">
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-danger btn-delete-service" data-id="@service.ServiceId" style="width: 80px;">
+                        Delete
+                    </button>
+                </td>
+
+
+
+
+                @* <td>
+                    <a class="btn btn-sm btn-warning" href="/Service/Edit/@service.ServiceId">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="/Service/Delete/@service.ServiceId" onclick="return confirm('Are you sure?')">Delete</a>
+                </td> *@
+            </tr>
+        }
+    </tbody>
+</table>
+@* 
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Load Add Service form into the container
+            $('#btnAddService').click(function () {
+                $('#serviceFormContainer').load('/Service/AddService');
+            });
+            // Close AddService and reload service list
+            $(document).on('click', '#btnCloseAddService', function () {
+                $('#adminContent').load('/Service/GetAllServicesList');
+            });
+        });
+    </script>
+}
+ *@

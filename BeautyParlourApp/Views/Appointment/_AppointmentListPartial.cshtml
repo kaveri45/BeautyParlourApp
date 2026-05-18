@@ -1,0 +1,40 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+@model List<BeautyParlourApp.Models.AppointmentViewModel>
+<h4>Manage Appointments</h4>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Staff</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appt in Model)
+        {
+            <tr>
+                <td>@appt.CustomerName</td>
+                <td>@appt.ServiceName</td>
+                <td>@(string.IsNullOrEmpty(appt.StaffName) ? "Unassigned" : appt.StaffName)</td>
+                <td>@appt.AppointmentDate.ToString("dd MMM yyyy hh:mm tt")</td>
+                <td>@appt.StatusName</td>
+                <td>
+
+                    <button class="btn btn-sm btn-warning btn-edit-appointment" data-id="@appt.AppointmentId" style="width: 80px;">
+                        Update
+                    </button>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

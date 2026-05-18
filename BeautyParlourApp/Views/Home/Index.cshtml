@@ -1,0 +1,72 @@
+﻿@{
+    Layout = "_Layout";
+    bool showSlider = ViewData["ShowSlider"] as bool? ?? false;
+    var username = ViewBag.Username as string;
+    var role = ViewBag.Role;
+}
+
+@* <h2>Welcome to Beauty Parlour</h2> *@
+
+@{
+    Layout = "_Layout";
+    bool IsshowSlider = ViewData["ShowSlider"] as bool? ?? false;
+    var Currentusername = ViewBag.Username as string;
+}
+
+@* @if (IsshowSlider)
+{ *@
+    <div id="carouselExample" class="carousel slide carousel-fade fullscreen-carousel" data-bs-ride="carousel" data-bs-interval="3000">
+    @* <div id="carouselExample" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="2000"> *@
+
+        <div class="carousel-inner h-100">
+            <div class="carousel-item active h-100">
+                <img src="/images/slider1.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider2.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider3.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider4.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider5.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider6.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider6.jpg" class="d-block w-100" alt="..." />
+            </div>
+            @* <div class="carousel-item h-100">
+                <img src="/images/slider7.jpg" class="d-block w-100" alt="..." />
+            </div>
+            <div class="carousel-item h-100">
+                <img src="/images/slider8.jpg" class="d-block w-100" alt="..." />
+            </div> *@
+            @* <div class="carousel-item h-100">
+                <img src="/images/slider9.jpg" class="d-block w-100" alt="..." />
+            </div> *@
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+@* } *@
+@* else
+{
+    <div class="container mt-4">
+        <h2>Welcome, @username</h2>
+        
+    </div>
+} *@
+
+
+ 

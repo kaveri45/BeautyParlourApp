@@ -1,0 +1,78 @@
+﻿@model List<BeautyParlourApp.Models.AppointmentViewModel>
+
+<h3 class="text-center">Customer Appointments</h3>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No appointments found.</div>
+}
+else
+{
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Customer</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.CustomerName</td>
+                <td>@a.ServiceName</td>
+                <td>@a.AppointmentDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+                <td>@a.StatusName</td>
+                <td>
+                    <button class="btn btn-sm btn-warning btn-edit" data-id="@a.AppointmentId">Update</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal for editing appointment -->
+<div class="modal fade"
+     id="editModal"
+     tabindex="-1"
+     aria-hidden="true"
+     data-bs-backdrop="static"
+     data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="editModalContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Open Edit Modal
+        $(document).on("click", ".btn-edit", function () {
+            var id = $(this).data("id");
+            $.get("/Staff/EditAppointment", { id: id }, function (html) {
+                $("#editModalContent").html(html);
+                var modal = new bootstrap.Modal(document.getElementById('editModal'));
+                modal.show();
+            });
+        });
+
+       
+
+
+        // Submit Update
+        $(document).on("submit", "#editAppointmentForm", function (e) {
+            e.preventDefault();
+            $.post("/Staff/EditAppointment", $(this).serialize(), function (response) {
+                if (response === "success") {
+                    alert("Appointment updated successfully.");
+                    $("#editModal").modal("hide");
+                    location.reload(); // Refresh the list
+                } else {
+                    alert("Update failed.");
+                }
+            });
+        });
+    </script>
+}
+}

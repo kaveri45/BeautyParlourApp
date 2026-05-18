@@ -1,0 +1,54 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model BeautyParlourApp.Models.Appointment
+
+<form id="editAppointmentForm">
+    <input type="hidden" asp-for="AppointmentId" />
+    <input type="hidden" asp-for="CustomerId" />
+    <input type="hidden" asp-for="StaffId" />
+    <div class="modal-header">
+        <h5 class="modal-title">Update Appointment</h5>
+        <button type="button" id="btnCloseEditAppointment"  class="btn-close" data-bs-dismiss="modal"></button>
+    </div>
+
+    <div class="modal-body">
+        <div class="mb-3">
+            <label>Service</label>
+            <select class="form-select" asp-for="ServiceId">
+                @foreach (var s in ViewBag.Services)
+                {
+                    <option value="@s.ServiceId" selected="@(s.ServiceId == Model.ServiceId)">
+                        @s.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Date & Time</label>
+            <input type="datetime-local" class="form-control" asp-for="AppointmentDate"
+                   value="@Model.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")" />
+        </div>
+
+        <div class="mb-3">
+            <label>Status</label>
+            <select class="form-select" asp-for="StatusId">
+                @foreach (var st in ViewBag.StatusList)
+                {
+                    <option value="@st.Value" selected="@(st.Value == ((int)Model.StatusId).ToString())">
+                        @st.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+    </div>
+  
+    <div class="modal-footer">
+     <button type="submit" class="btn btn-success me-2">Update</button>
+    <button type="button" class="btn btn-secondary" id="btnCloseEditAppointment" data-bs-dismiss="modal">Cancel</button>
+    </div>
+</form>
+

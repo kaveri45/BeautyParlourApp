@@ -1,0 +1,50 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+@model List<Users>
+
+<h4>Pending Staff Approvals</h4>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var staff in Model)
+            {
+                <tr>
+                    <td>@staff.Username</td>
+                    <td>@staff.Email</td>
+                    <td>
+                        <form method="post" asp-action="ApproveStaff" asp-controller="Admin">
+                            <input type="hidden" name="userId" value="@staff.UserId" />
+                            <button type="button" class="btn btn-success btn-sm btn-approve-staff" data-id="@staff.UserId">
+                                Approve
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        No pending staff approvals.
+    </div>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

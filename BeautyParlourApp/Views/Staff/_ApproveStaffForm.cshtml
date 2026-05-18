@@ -1,0 +1,31 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+@model BeautyParlourApp.Models.Users
+
+<form id="approveStaffForm">
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="PasswordHash" />
+    <input type="hidden" asp-for="RoleId" />
+    <input type="hidden" asp-for="RequestedRole" />
+    <input type="hidden" asp-for="IsApproved" />
+
+    <h5>Approve Staff Member</h5>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" asp-for="Username" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" asp-for="Email" readonly />
+    </div>
+
+    <div class="text-end">
+        <button type="submit" class="btn btn-success me-2">Approve</button>
+        <button type="button" class="btn btn-secondary" id="btnCloseApproveStaff">Cancel</button>
+    </div>
+</form>
